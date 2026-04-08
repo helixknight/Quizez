@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Questions{% endblock %}
+{% block content %}
+<h2>Questions for "{{ quiz.title }}"</h2>
+<a href="{{ url_for('add_question', quiz_id=quiz.id) }}" class="btn btn-success mb-3">Add Question</a>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Order</th>
+            <th>Question</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for question in quiz.questions %}
+        <tr>
+            <td>{{ question.order }}</td>
+            <td>{{ question.text }}</td>
+            <td>
+                <a href="{{ url_for('add_question', question_id=question.id , quiz_id=quiz.id) }}" class="btn btn-sm btn-warning">Edit</a>
+                <form action="{{ url_for('delete_question', question_id=question.id) }}" method="POST" style="display:inline;">
+                    <button class="btn btn-sm btn-danger" onclick="return confirm('Delete this question?')">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

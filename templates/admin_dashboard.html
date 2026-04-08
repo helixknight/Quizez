@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<h2>My Quizzes</h2>
+<a href="{{ url_for('create_quiz') }}" class="btn btn-success mb-3">Create New Quiz</a>
+<a href="{{ url_for('manage_users') }}" class="btn btn-dark mb-3">
+Manage Users
+</a>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Published</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for quiz in quizzes %}
+        <tr>
+            <td>{{ quiz.title }}</td>
+            <td>{{ 'Yes' if quiz.is_published else 'No' }}</td>
+            <td>
+                <a href="{{ url_for('edit_quiz', quiz_id=quiz.id) }}" class="btn btn-sm btn-warning">Edit</a>
+                <a href="{{ url_for('quiz_questions', quiz_id=quiz.id) }}" class="btn btn-sm btn-info">Questions</a>
+                <form action="{{ url_for('delete_quiz', quiz_id=quiz.id) }}" method="POST" style="display:inline;">
+                    <button class="btn btn-sm btn-danger" onclick="return confirm('Delete this quiz?')">Delete</button>
+                </form>
+                <a href="{{ url_for('take_quiz', quiz_id=quiz.id) }}"
+                    class="btn btn-primary">
+                    Take Quiz
+                </a>
+                <form action="{{ url_for('toggle_publish', quiz_id=quiz.id) }}" method="POST" style="display:inline;">
+                    <button class="btn btn-sm btn-secondary">
+                        {{ 'Unpublish' if quiz.is_published else 'Publish' }}
+                    </button>
+                </form>
+                <a href="{{ url_for('duplicate_quiz', quiz_id=quiz.id) }}"
+                    class="btn btn-sm btn-success">
+                    Duplicate
+                </a>
+            </td>
+            
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

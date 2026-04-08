@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' }} Quiz{% endblock %}
+{% block content %}
+<h2>{{ 'Edit' }} Quiz</h2>
+<form method="POST">
+    <div class="mb-3">
+        <label>Title</label>
+        <input type="text" name="title" class="form-control" value="{{ quiz.title if quiz else '' }}" required>
+    </div>
+    <div class="mb-3">
+        <label>Description</label>
+        <textarea name="description" class="form-control">{{ quiz.description if quiz else '' }}</textarea>
+    </div>
+    <button class="btn btn-primary">{{ 'Update' }}</button>
+</form>
+{% endblock %}

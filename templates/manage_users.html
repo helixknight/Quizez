@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Manage Users{% endblock %}
+{% block content %}
+<h2>Manage Users</h2>
+<a href="{{ url_for('register') }}" class="btn btn-success mb-3">Add New User</a>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Admin</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for user in users %}
+        <tr>
+            <td>{{ user.username }}</td>
+            <td>{{ user.email }}</td>
+            <td>{{ 'Yes' if user.is_admin else 'No' }}</td>
+            <td>
+                {% if not user.is_admin %}
+                <form action="{{ url_for('promote_user', user_id=user.id) }}" method="POST" style="display:inline;">
+                    <button class="btn btn-sm btn-warning" onclick="return confirm('Promote to admin?')">Promote</button>
+                </form>
+                {% else %}
+                <form action="{{ url_for('demote_user', user_id=user.id) }}" method="POST" style="display:inline;">
+                    <button class="btn btn-sm btn-secondary" onclick="return confirm('Demote from admin?')">Demote</button>
+                </form>
+                {% endif %}
+                <form action="{{ url_for('delete_user', user_id=user.id) }}" method="POST" style="display:inline;">
+                    <button class="btn btn-sm btn-danger" onclick="return confirm('Delete this user?')">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

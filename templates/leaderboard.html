@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Leaderboard{% endblock %}
+{% block content %}
+<h2>Leaderboard: {{ quiz.title }}</h2>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Rank</th>
+            <th>User</th>
+            <th>Score</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for attempt in top_attempts %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ attempt.user.username }}</td>
+            <td>{{ attempt.score }}/{{ attempt.total }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

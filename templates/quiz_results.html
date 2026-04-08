@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Quiz Result{% endblock %}
+
+{% block content %}
+<h2>{{ quiz.title }} - Result</h2>
+
+<p><strong>Score:</strong> {{ attempt.score }} / {{ attempt.total }} 
+   ({{ '%.1f' % ((attempt.score / attempt.total) * 100) }}%)</p>
+
+<hr>
+
+{% for q, user_choice in results %}
+<div class="mb-3">
+    <p><strong>{{ loop.index }}. {{ q.text }}</strong></p>
+    {% for c in q.choices %}
+        {% if c.is_correct %}
+            <span class="badge bg-success">{{ c.text }}</span>
+        {% elif c.id == user_choice %}
+            <span class="badge bg-danger">{{ c.text }}</span>
+        {% else %}
+            <span class="badge bg-secondary">{{ c.text }}</span>
+        {% endif %}
+    {% endfor %}
+</div>
+{% endfor %}
+
+<a href="{{ url_for('index') }}" class="btn btn-primary mt-3">Back Home</a>
+{% endblock %}
